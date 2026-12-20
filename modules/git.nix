@@ -7,5 +7,6 @@
         email = "ooua814@gmail.com";
       };
     };
+    lfs.enable = true;
   };
 }
