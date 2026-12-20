@@ -1,12 +1,12 @@
 { config, pkgs, ... }: {
   imports = [
     ./modules/nixvim.nix
-    ./modules/lotus.nix
+    ./modules/fcitx5.nix
     ./modules/sidra.nix
     ./modules/git.nix
+    ./modules/hypr/hyprland.nix
+    ./modules/waybar/waybar.nix
   ];
-
-  nixpkgs.config.allowUnfree = true;
 
   home.username = "hp";
   home.homeDirectory = "/home/hp";
@@ -16,6 +16,17 @@
   ];
 
   home.file.".config/nvf/snippets/cpp.lua".source = ./snippets/cpp.lua;
+
+  programs.rofi = {
+    enable = true;
+    package = pkgs.rofi;
+    theme = "glue_pro_blue";
+    font = "Iosevka Nerd Font 12";
+    extraConfig = {
+      modi = "drun,run,window";
+      show-icons = true;
+    };
+  };
 
   programs.zsh = {
     shellAliases = {
@@ -153,6 +164,7 @@
   programs.mpv.enable = true;
   programs.sidra.enable = true;
   programs.git.enable = true;
+  programs.obs-studio.enable = true;
   programs.discord.enable = true;
 
   home.packages = [ pkgs.yazi ];
@@ -161,12 +173,12 @@
     enable = true;
     font = {
       name = "Iosevka Nerd Font";
-      size = 12;
+      size = 15;
     };
     themeFile = "Catppuccin-Mocha";
     settings = {
       confirm_os_window_close = 0;
-      background_opacity = "1";
+      background_opacity = "0.85";
       cursor_shape = "beam";
       enable_audio_bell = false;
       scrollback_lines = 10000;

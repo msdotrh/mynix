@@ -17,6 +17,7 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelModules = [ "uinput" ];
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -53,6 +54,12 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
+
+  # Lotus needs its system-level uinput server and device permissions.
+  services.fcitx5-lotus = {
+    enable = true;
+    users = [ "hp" ];
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -96,15 +103,35 @@
       brotli
       wineWow64Packages.stable
       winetricks
+      github-desktop
+      awww
     ];
   };
 
-  # Install firefox.
+  fonts.packages = with pkgs; [
+    hannom
+    nomnatong
+  ];
+
   programs.firefox.enable = true;
   programs.zsh.enable = true;
+  programs.appimage.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+    withUWSM = true;
+  };
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
+  programs.hyprlock.enable = true;
+  programs.bat.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  home-manager.useGlobalPkgs = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
