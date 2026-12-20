@@ -103,7 +103,7 @@
       brotli
       wineWow64Packages.stable
       winetricks
-      github-desktop
+      git-cola
       awww
     ];
   };

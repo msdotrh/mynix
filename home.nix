@@ -163,11 +163,14 @@
 
   programs.mpv.enable = true;
   programs.sidra.enable = true;
-  programs.git.enable = true;
+  programs.git = {
+    enable = true;
+    settings.credential.helper = "!${pkgs.gh}/bin/gh auth git-credential";
+  };
   programs.obs-studio.enable = true;
   programs.discord.enable = true;
 
-  home.packages = [ pkgs.yazi ];
+  home.packages = [ pkgs.yazi pkgs.gh ];
 
   programs.kitty = {
     enable = true;
